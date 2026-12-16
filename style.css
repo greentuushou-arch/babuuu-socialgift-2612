@@ -125,10 +125,6 @@ h1,h2,h3{font-weight:700;line-height:1.45;color:#0a1633}
 .card:hover .card__img img{transform:scale(1.04)}
 .card__who{margin-top:10px;font-size:14px;font-weight:500;color:var(--red)}
 .card__name{margin-top:2px;font-size:16px;font-weight:500;line-height:1.5}
-.card__price{margin-top:auto;padding-top:6px;font-size:16px;font-weight:500;line-height:1.2;white-space:nowrap}
-.card__price b{font-family:"Jost",sans-serif;font-weight:500;font-size:28px}
-.card__price small{font-size:14px;margin-left:.1em}
-.card__ask{margin-top:auto;padding-top:6px;font-size:14px;font-weight:500;color:var(--sub)}
 
 /* 500ポイント */
 .point h2{font-size:min(6.6vw,30px)}

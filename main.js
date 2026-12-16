@@ -9,45 +9,59 @@
   // お祝いの種類: birth=出産祝い / one=1歳のお祝い / bday=お誕生日
   var SCENE_LABEL = { birth: '出産祝い', one: '1歳', bday: '誕生日' };
 
-  // 予算ごとの商品。いずれも isSocialGift:true を確認済み(2026/12/16)。価格は税込・12/16時点
+  // 価格帯ごとの商品。いずれも isSocialGift:true を確認済み(2026/12/16)。
+  // 価格は表示しない(変動するため)。見出しの「◯円前後」に収まるものだけを入れる(12/16時点の税込価格をコメントに)
   var ITEMS = {
+    3000: [
+      { id: 'goods-01916', who: '何枚あってもうれしい', name: '6重ガーゼバスタオル 大判3枚セット', scenes: ['birth'] }, // 3,240
+      { id: 'swimava-001', who: 'お風呂の時間が楽しく', name: 'スイマーバ うきわ首リング', scenes: ['birth'] }, // 3,520
+      { id: 'bgoods-00140', who: 'おふろでぷかぷか', name: 'スイマーバ タミリング キャンディベア', scenes: ['birth'] }, // 2,970
+      { id: 'bgoods-00216', who: '哺乳びんをレンジで除菌', name: 'コンビ 除菌じょーず', scenes: ['birth'] }, // 2,950
+      { id: 'bgoods-00418', who: '離乳食がはじまったら', name: 'コンビ パクッ！を楽しく さんかく食器セット', scenes: ['one'] }, // 3,480
+      { id: 'bgoods-00283', who: 'コップ飲みの練習に', name: 'リッチェル ピーナッツ おでかけストローマグセット', scenes: ['one', 'bday'] } // 3,630
+    ],
     5000: [
-      { id: 'bgoods-00107', who: '寒い日の沐浴に', name: 'リッチェル ひんやりしないおふろマット', price: 4380, scenes: ['birth'] },
-      { id: 'bgoods-00108', who: 'おすわりの頃のお風呂に', name: 'リッチェル ひんやりしないおふろチェア', price: 4980, scenes: ['birth', 'one'] },
-      { id: 'goods-01916', who: '何枚あってもうれしい', name: '6重ガーゼバスタオル 大判3枚セット', price: 3240, scenes: ['birth'] },
-      { id: 'swimava-001', who: 'お風呂の時間が楽しく', name: 'スイマーバ うきわ首リング', price: 3520, scenes: ['birth'] },
-      { id: 'bgoods-00418', who: '離乳食がはじまったら', name: 'コンビ パクッ！を楽しく さんかく食器セット', price: 3480, scenes: ['one'] },
-      { id: 'bgoods-00283', who: 'コップ飲みの練習に', name: 'リッチェル ピーナッツ おでかけストローマグセット', price: 3630, scenes: ['one', 'bday'] }
+      { id: 'bgoods-00107', who: '寒い日の沐浴に', name: 'リッチェル ひんやりしないおふろマット', scenes: ['birth'] }, // 4,380
+      { id: 'bgoods-00108', who: 'おすわりの頃のお風呂に', name: 'リッチェル ひんやりしないおふろチェア', scenes: ['birth', 'one'] }, // 4,980
+      { id: 'bgoods-00149', who: 'たくさんあると助かる', name: 'グーン 肌にやさしいおしりふき 70枚×40パック', scenes: ['birth'] }, // 4,570
+      { id: 'bgoods-00111', who: 'お食事デビューに', name: 'リッチェル ピーナッツ コレクション お食事セット', scenes: ['one', 'bday'] } // 5,280
     ],
     10000: [
-      { id: 'bgoods-00120', who: 'ごきげんな時間に', name: 'リッチェル バウンシングシート N', price: 11000, scenes: ['birth'] },
-      { id: 'bgoods-00127', who: 'おすわりがはじまったら', name: 'リッチェル 2WAYごきげんチェア', price: 6578, scenes: ['birth', 'one'] },
-      { id: 'bgoods-00116', who: 'テーブルでいっしょに', name: 'リッチェル ベビーチェア フィージー R', price: 8999, scenes: ['one'] },
-      { id: 'bgoods-00080', who: '歩きはじめたら', name: '日本育児 おくだけとおせんぼ S', price: 9870, scenes: ['one'] },
-      { id: 'bgoods-00111', who: 'お食事デビューに', name: 'リッチェル ピーナッツ コレクション お食事セット', price: 5280, scenes: ['one', 'bday'] },
-      { id: 'bgoods-00262', who: '3歳のお誕生日に', name: 'グレコ ジュニアプラス ネクスト', price: 9670, scenes: ['bday'] }
+      { id: 'bgoods-00120', who: 'ごきげんな時間に', name: 'リッチェル バウンシングシート N', scenes: ['birth'] }, // 11,000
+      { id: 'bgoods-00116', who: 'テーブルでいっしょに', name: 'リッチェル ベビーチェア フィージー R', scenes: ['one'] }, // 8,999
+      { id: 'bgoods-00080', who: '歩きはじめたら', name: '日本育児 おくだけとおせんぼ S', scenes: ['one'] }, // 9,870
+      { id: 'bgoods-00262', who: '3歳のお誕生日に', name: 'グレコ ジュニアプラス ネクスト', scenes: ['bday'] } // 9,670
+    ],
+    15000: [
+      { id: 'bgoods-00047', who: '授乳の時間をらくに', name: 'エルゴベビー ナチュラルカーブ ナーシングピロー', scenes: ['birth'] }, // 13,200
+      { id: 'bgoods-00468', who: '哺乳びんの消毒に', name: 'コンビ 除菌じょーず スチーム除菌乾燥器', scenes: ['birth'] }, // 14,850
+      { id: 'bgoods-00247', who: 'ねんねもおすわりも', name: 'カトージ スイングハイローラック ピッコロ', scenes: ['birth'] }, // 16,500
+      { id: 'bgoods-00461', who: '家族の食卓に', name: 'カトージ 木製ハイチェア スワルン', scenes: ['one', 'bday'] } // 12,800
     ],
     20000: [
-      { id: 'bgoods-00047', who: '授乳の時間をらくに', name: 'エルゴベビー ナチュラルカーブ ナーシングピロー', price: 13200, scenes: ['birth'] },
-      { id: 'bgoods-00468', who: '哺乳びんの消毒に', name: 'コンビ 除菌じょーず', price: 14850, scenes: ['birth'] },
-      { id: 'bgoods-00247', who: 'ねんねもおすわりも', name: 'カトージ スイングハイローラック ピッコロ', price: 16500, scenes: ['birth'] },
-      { id: 'bgoods-00461', who: '家族の食卓に', name: 'カトージ 木製ハイチェア スワルン', price: 12800, scenes: ['one', 'bday'] },
-      { id: 'bgoods-00071', who: 'ローテーブルのお家に', name: '大和屋 すくすくローチェア3', price: 14630, scenes: ['one'] },
-      { id: 'bgoods-00186', who: '長く使える木のイス', name: '大和屋 すくすくチェア スリム J', price: 17930, scenes: ['one', 'bday'] },
-      { id: 'bgoods-00187', who: '大人になるまで使える', name: '大和屋 すくすくチェア GL', price: 19800, scenes: ['one', 'bday'] },
-      { id: 'bgoods-00208', who: 'お出かけがかるく', name: 'アップリカ マジカルエアー クッション AD', price: 19999, scenes: ['one', 'bday'] }
+      { id: 'bgoods-00186', who: '長く使える木のイス', name: '大和屋 すくすくチェア スリム J', scenes: ['one', 'bday'] }, // 17,930
+      { id: 'bgoods-00187', who: '大人になるまで使える', name: '大和屋 すくすくチェア GL', scenes: ['one', 'bday'] }, // 19,800
+      { id: 'bgoods-00208', who: 'お出かけがかるく', name: 'アップリカ マジカルエアー クッション AD', scenes: ['one', 'bday'] }, // 19,999
+      { id: 'bgoods-00011', who: '3歳からのお出かけに', name: 'アップリカ ライドクルー AB', scenes: ['bday'] } // 18,700
+    ],
+    30000: [
+      { id: 'bgoods-00259', who: '生後1か月からのお出かけに', name: 'アップリカ カルーンエアー AD', scenes: ['birth'] }, // 29,280
+      { id: 'bgoods-00007', who: '新生児から使える', name: 'アップリカ ラクリス AB 抱っこ紐', scenes: ['birth'] }, // 32,780
+      { id: 'bgoods-00312', who: '軽くて押しやすい', name: 'アップリカ ヴィット AB ベビーカー', scenes: ['birth', 'one'] }, // 32,890
+      { id: 'bgoods-00353', who: '1歳からのお出かけに', name: 'コンビ オートN B型ベビーカー', scenes: ['one', 'bday'] } // 29,900
     ],
     40000: [
-      { id: 'bgoods-00035', who: 'ねんねの時間に', name: 'コンビ ネムリラ Fit AQ', price: 25080, scenes: ['birth'] },
-      { id: 'bgoods-00007', who: '新生児から使える', name: 'アップリカ ラクリス AB 抱っこ紐', price: 32780, scenes: ['birth'] },
-      { id: 'bgoods-00316', who: 'ずっと使える抱っこ紐', name: 'エルゴベビー オムニ デラックスメッシュ', price: 36850, scenes: ['birth'] },
-      { id: 'bgoods-00312', who: '軽くて押しやすい', name: 'アップリカ ヴィット AB ベビーカー', price: 32890, scenes: ['birth', 'one'] },
-      { id: 'bgoods-00353', who: '1歳からのお出かけに', name: 'コンビ オートN B型ベビーカー', price: 29900, scenes: ['one', 'bday'] },
-      { id: 'bgoods-00029', who: '12歳頃まで使える', name: 'コンビ ジョイトリップ アドバンス プラス', price: 38600, scenes: ['one', 'bday'] }
+      { id: 'bgoods-00316', who: 'ずっと使える抱っこ紐', name: 'エルゴベビー オムニ デラックスメッシュ', scenes: ['birth'] }, // 36,850
+      { id: 'bgoods-00437', who: '軽くて肩がらく', name: 'エアバギー ベビーキャリア テンポ', scenes: ['birth'] }, // 38,500
+      { id: 'bgoods-00300', who: 'ゆらゆらでねんね', name: 'アップリカ ユラリズム オート ライト', scenes: ['birth'] }, // 42,000
+      { id: 'bgoods-00029', who: '12歳頃まで使える', name: 'コンビ ジョイトリップ アドバンス プラス', scenes: ['one', 'bday'] } // 38,600
     ]
   };
-  var TIERS = [5000, 10000, 20000, 40000];
-  var TIER_LABEL = { 5000: '5,000円までのギフトを見る', 10000: '1万円前後のギフトを見る', 20000: '2万円までのギフトを見る', 40000: '毎日使う大きなギフトを見る' };
+  var TIERS = [3000, 5000, 10000, 15000, 20000, 30000, 40000];
+  var TIER_LABEL = {
+    3000: '3,000円前後のギフトを見る', 5000: '5,000円前後のギフトを見る', 10000: '1万円前後のギフトを見る',
+    15000: '1万5,000円前後のギフトを見る', 20000: '2万円前後のギフトを見る', 30000: '3万円前後のギフトを見る', 40000: '4万円前後のギフトを見る'
+  };
 
   // スマホで流す会話(会社のみんなから／ひとりから)
   var CHATS = [
@@ -75,11 +89,6 @@
 
   function yen(n) { return n.toLocaleString('ja-JP'); }
 
-  function priceHtml(item) {
-    if (!item.price) return '<p class="card__ask">価格は商品ページで</p>';
-    return '<p class="card__price"><b>' + yen(item.price) + '</b>円' + (item.from ? '〜' : '') + '</p>';
-  }
-
   function card(item) {
     var a = el('a', 'card reveal');
     a.href = ITEM_BASE + item.id + GIFT_QUERY;
@@ -88,8 +97,7 @@
       '<div class="card__img"><img src="images/' + item.id + '.jpg" alt="' + item.name + '" width="640" height="640" loading="lazy"></div>' +
       '<p class="card__tags">' + item.scenes.map(function (k) { return '<span>' + SCENE_LABEL[k] + '</span>'; }).join('') + '</p>' +
       '<p class="card__who">' + item.who + '</p>' +
-      '<p class="card__name">' + item.name + '</p>' +
-      priceHtml(item);
+      '<p class="card__name">' + item.name + '</p>';
     return a;
   }
 
@@ -127,10 +135,11 @@
     var who = document.getElementById('calcWho');
     var value = { people: 5, each: 1000 };
     function tierFor(sum) {
-      for (var i = 0; i < TIERS.length - 1; i += 1) {
-        if (sum <= TIERS[i] * 1.1) return TIERS[i];
-      }
-      return TIERS[TIERS.length - 1];
+      var best = TIERS[0];
+      TIERS.forEach(function (t) {
+        if (Math.abs(Math.log(sum / t)) < Math.abs(Math.log(sum / best))) best = t;
+      });
+      return best;
     }
     function update() {
       var sum = value.people * value.each;
