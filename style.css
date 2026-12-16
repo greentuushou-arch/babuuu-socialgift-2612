@@ -311,3 +311,4 @@ h1,h2,h3{font-weight:700;line-height:1.45;color:var(--navy)}
   100%{opacity:0;transform:translate(var(--dx,14px),460px) rotate(540deg)}
 }
 @media (prefers-reduced-motion:reduce){.confetti{display:none}}
+.tier__h--range{font-size:min(5.6vw,30px);letter-spacing:0;white-space:nowrap}.tier__h--range b{font-size:1.3em}
