@@ -47,11 +47,12 @@
     ]
   };
   var TIERS = [5000, 10000, 20000, 40000];
-  var TIER_LABEL = { 5000: '5,000円までのギフトを見る', 10000: '1万円前後のギフトを見る', 20000: '2万円までのギフトを見る', 40000: '部署のみんなで贈るギフトを見る' };
+  var TIER_LABEL = { 5000: '5,000円までのギフトを見る', 10000: '1万円前後のギフトを見る', 20000: '2万円までのギフトを見る', 40000: '毎日使う大きなギフトを見る' };
 
-  // 動画内のスマホで流す会話(会社のみんなから贈る)
+  // スマホで流す会話(会社のみんなから／ひとりから)
   var CHATS = [
     { to: '佐藤さん', say: 'ご出産おめでとうございます！<br>営業部のみんなより', img: 'bgoods-00316', reply: 'みんなありがとう！さっそく使います' },
+    { to: 'みさき', say: 'ご出産おめでとう！<br>落ち着いたら使ってね', img: 'goods-01916', reply: 'ありがとう！住所まだ言ってなかったのに' },
     { to: '高橋さん', say: 'ゆいちゃん1歳おめでとう！<br>総務部一同より', img: 'bgoods-00187', reply: 'うれしい！ずっと気になってたイス' },
     { to: '田中さん', say: 'お子さんのお誕生日に<br>チームのみんなから', img: 'bgoods-00208', reply: 'お出かけが楽しみ！ありがとう' }
   ];
@@ -123,6 +124,7 @@
   function startCalc() {
     var total = document.getElementById('calcTotal');
     var go = document.getElementById('calcGo');
+    var who = document.getElementById('calcWho');
     var value = { people: 5, each: 1000 };
     function tierFor(sum) {
       for (var i = 0; i < TIERS.length - 1; i += 1) {
@@ -134,6 +136,7 @@
       var sum = value.people * value.each;
       var t = tierFor(sum);
       total.textContent = yen(sum);
+      who.textContent = value.people === 1 ? 'ひとりで' : 'みんなで';
       go.href = '#t' + t;
       go.textContent = TIER_LABEL[t];
     }

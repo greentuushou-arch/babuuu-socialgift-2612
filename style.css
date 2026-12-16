@@ -1,6 +1,6 @@
 /* babuuu. ソーシャルギフト特集(家具のソムリエ版の楽天アップ版を土台に)
    680pxカラム＋PCの両脇(ピンク#ff6666に白の細い二重線のチェック)。
-   FVと直下の帯はFV画像の地色(#ff4f51)にそろえてつなぎ目を出さない。
+   FVと直下の帯はFV画像の地色(#ff6766)にそろえてつなぎ目を出さない。
    文字は Noto Sans JP(400/500/700) ＋ 数字 Jost。見出し・商品名は中央揃え。 */
 :root{
   --cw:680px;
@@ -19,7 +19,7 @@
   --green-d:#007d9e;
   --white:#fff;
   --pink:#ff6666;
-  --fvred:#ff4f51;
+  --fvred:#ff6766;
   --side:#0a1633;
   --ease:cubic-bezier(.2,.8,.2,1);
 }
@@ -72,7 +72,7 @@ h1,h2,h3{font-weight:700;line-height:1.45;color:#0a1633}
 .event__pt{display:flex;align-items:center;justify-content:center;gap:.04em;margin-top:6px;white-space:nowrap;line-height:1}
 .event__lead{margin-top:14px;font-size:min(5.6vw,26px);font-weight:700;line-height:1.4}
 .wakaba{display:inline-block;width:.88em;height:1.05em;margin-right:.3em;vertical-align:-.16em}
-.event__pt b{font-size:min(28vw,150px);font-weight:500;color:#ffe066;letter-spacing:-.01em}
+.event__pt b{font-size:min(28vw,150px);font-weight:500;color:var(--white);letter-spacing:-.01em}
 .event__unit{font-size:min(8vw,46px);font-weight:700;line-height:1.15;text-align:left;margin-left:.15em}
 .event__date{margin-top:10px;font-size:17px;font-weight:700}
 .event__cd{display:flex;align-items:baseline;justify-content:center;gap:.12em;width:fit-content;margin:8px auto 0;padding:3px 14px;border-radius:6px;background:var(--white);color:var(--ink);font-size:15px;font-weight:700;white-space:nowrap}
@@ -277,3 +277,6 @@ h1,h2,h3{font-weight:700;line-height:1.45;color:#0a1633}
 .card__tags+.card__who{margin-top:6px}
 .rail__box--calc .btn{margin-top:10px}
 @media (max-width:400px){.steps li{padding:18px 16px;gap:14px}.steps b{font-size:18px}}
+.calc__lead{margin-top:10px;font-size:17px;font-weight:500}
+.tier__sub{margin-top:4px;font-size:15px;color:var(--sub)}
+.calc__chips{gap:6px}.calc__chips button{padding:0 2px;font-size:15px;letter-spacing:0}
