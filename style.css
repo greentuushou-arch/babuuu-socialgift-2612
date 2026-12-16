@@ -294,7 +294,6 @@ h1,h2,h3{font-weight:700;line-height:1.45;color:#0a1633}
 .pick__spec div{display:flex;justify-content:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
 .pick__spec dt{flex:none;width:4.5em;font-weight:700;color:var(--red);text-align:left}
 .pick__spec dd{text-align:left;min-width:11em}
-.pick__colors{width:100%;max-width:420px;margin:24px auto 0;border-radius:8px}
 .pick__price{margin-top:20px;font-size:20px;font-weight:700;line-height:1.2;white-space:nowrap}
 .pick__price b{font-size:min(14vw,64px);font-weight:500;color:var(--red)}
 .pick__price small{display:block;margin-top:6px;font-size:15px;font-weight:500;color:var(--sub)}
