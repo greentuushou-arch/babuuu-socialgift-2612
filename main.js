@@ -103,7 +103,10 @@
   function renderAll() {
     TIERS.forEach(function (t) {
       var grid = document.querySelector('[data-tier="' + t + '"]');
-      ITEMS[t].forEach(function (item) { grid.appendChild(card(item)); });
+      if (!grid) return;
+      var items = ITEMS[t] || [];
+      if (!items.length) { grid.closest('.tier').hidden = true; return; } // 商品のない価格帯は見出しごと出さない
+      items.forEach(function (item) { grid.appendChild(card(item)); });
     });
   }
 
