@@ -45,7 +45,7 @@
       { id: 'bgoods-00011', who: '3歳からのお出かけに', name: 'アップリカ ライドクルー AB', scenes: ['bday'] } // 18,700
     ],
     30000: [
-      { id: 'bgoods-00259', who: '生後1か月からのお出かけに', name: 'アップリカ カルーンエアー AD', scenes: ['birth'] }, // 29,280
+      { id: 'bgoods-00259', who: '生後1か月から使える', name: 'アップリカ カルーンエアー AD', scenes: ['birth'] }, // 29,280
       { id: 'bgoods-00007', who: '新生児から使える', name: 'アップリカ ラクリス AB 抱っこ紐', scenes: ['birth'] }, // 32,780
       { id: 'bgoods-00312', who: '軽くて押しやすい', name: 'アップリカ ヴィット AB ベビーカー', scenes: ['birth', 'one'] }, // 32,890
       { id: 'bgoods-00353', who: '1歳からのお出かけに', name: 'コンビ オートN B型ベビーカー', scenes: ['one', 'bday'] } // 29,900
