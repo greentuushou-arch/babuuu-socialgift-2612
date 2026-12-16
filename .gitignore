@@ -1,0 +1,4 @@
+_ref/
+tools/*.json
+tools/*.html
+__pycache__/
